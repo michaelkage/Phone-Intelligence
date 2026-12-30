@@ -1,4 +1,5 @@
 import Fastify from "fastify";
+import rateLimit from "@fastify/rate-limit";
 import { config } from "./config.js";
 import { db } from "./db.js";
 import { healthRoutes } from "./routes/health.js";
@@ -13,8 +14,9 @@ const app = Fastify({
 });
 
 app.decorateRequest("device", null);
+await app.register(rateLimit, { global: false });
 
-app.addHook("onRequest", async (request, reply) => {
+app.addHook("onRequest", async (_request, reply) => {
   reply.header("X-Content-Type-Options", "nosniff");
   reply.header("Referrer-Policy", "no-referrer");
   reply.header("Cache-Control", "no-store");
