@@ -110,7 +110,7 @@
    $("deviceCount").textContent=String(fleet.length);
    if(!fleet.length){$("fleetList").className="empty";$("fleetList").textContent="No devices paired yet. Generate a pairing code above.";return;}
    $("fleetList").className="";
-   $("fleetList").innerHTML=fleet.map(d=>'<div class="device"><strong>'+esc(d.display_name)+'</strong><small>'+esc(d.model||"Android device")+' · '+esc(d.connection_state||d.status)+' · Last seen: '+esc(when(d.last_seen_at))+'</small><div class="field"><button class="action" data-device="'+esc(d.id)+'">Manage modules</button><span class="tag">Config v'+esc(d.config_version)+'</span></div></div>').join("");
+   $("fleetList").innerHTML=fleet.map(d=>'<div class="device"><strong>'+esc(d.display_name)+'</strong><small>'+esc(d.model||"Android device")+' · '+esc(d.connection_state||d.status)+' · Last seen: '+esc(when(d.last_seen_at))+'</small><small>Module activity: '+esc(Object.keys(d.module_activity||{}).join(", ")||"No events received")+'</small><div class="field"><button class="action" data-device="'+esc(d.id)+'">Manage modules</button><span class="tag">Config v'+esc(d.config_version)+'</span></div></div>').join("");
    $("fleetList").querySelectorAll("[data-device]").forEach(b=>b.addEventListener("click",()=>selectDevice(b.dataset.device)));
    if(selectedDevice&&!fleet.some(d=>d.id===selectedDevice))selectedDevice=null;
    if(!selectedDevice&&fleet.length)selectDevice(fleet[0].id);
