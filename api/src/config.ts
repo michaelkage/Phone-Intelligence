@@ -15,6 +15,7 @@ export const config = {
   port,
   databaseUrl: required("DATABASE_URL"),
   enrollmentSecret: required("ENROLLMENT_SECRET"),
+  dashboardPassword: required("DASHBOARD_PASSWORD"),
   corsOrigins: (process.env.CORS_ORIGINS ?? "").split(",").map(v => v.trim()).filter(Boolean),
   logLevel: process.env.LOG_LEVEL ?? "info"
 };
