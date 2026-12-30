@@ -79,7 +79,7 @@
  let fleet = [];
  $("apiUrl").value = saved;
  function setDot(id, ok){$(id).className = "dot" + (ok ? " ok" : "");}
- function base(){return $("apiUrl").value.trim().replace(/\\/+$/,"");}
+ function base(){return $("apiUrl").value.trim().replace(/\/+$/,"");}
  async function api(path, options={}) {
    const headers = Object.assign({"Accept":"application/json"}, options.headers||{});
    if(dashboardToken) headers.Authorization="Bearer "+dashboardToken;
