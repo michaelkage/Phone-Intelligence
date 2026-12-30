@@ -77,3 +77,19 @@ Initial remote config shape:
 ```
 
 Remote toggles are desired-state settings, not executable instructions. They cannot carry shell commands, scripts, arbitrary MacroDroid actions, notification text or secrets. A device should poll on a restrained schedule and after connectivity recovery, cache the last known-good version locally, and continue local operation if polling fails.
+
+## Current MacroDroid sync implementation
+
+The current importable Sync Agent runs on MacroDroid startup, active-network transport changes, and a 10-minute interval. It uses the installation-wide global variables established by the pairing macro:
+
+- `pi_api_base`
+- `pi_installation_id`
+- `pi_device_token`
+- `pi_pending_event`
+- `pi_applied_config_version`
+
+It checks internet reachability before cloud requests, polls `GET /v1/device/config`, and only applies a strictly newer integer configuration version. The only accepted remote controls are the three boolean module switches. The agent enables/disables the named local module macros; it does not execute remote commands or scripts.
+
+Network and health macros produce event envelopes locally. The current MacroDroid prototype has a **single persistent pending-event slot**, not the planned 200-event/256 KiB multi-event outbox. It preserves an unsent event and reuses its UUID on retry, allowing server-side deduplication. A later event may be skipped while that slot is occupied. The full bounded multi-event queue, critical-event prioritisation and batch drain are still a follow-up hardening task; do not describe the prototype as having that complete queue yet.
+
+The Phone Health Monitor currently emits a warning for battery reaching 15% or battery temperature reaching 45°C. These are local triggers and alerts; cloud sync is supplementary.
