@@ -59,6 +59,7 @@ export async function dashboardRoutes(app: FastifyInstance): Promise<void> {
     const result = await db.query(`
       SELECT d.id, d.display_name, d.platform, d.model, d.app_version, d.status,
              d.created_at, d.last_seen_at,
+             CASE WHEN d.status <> 'active' THEN 'revoked' WHEN d.last_seen_at >= now() - interval '5 minutes' THEN 'online' WHEN d.last_seen_at IS NULL THEN 'never_seen' ELSE 'offline' END AS connection_state,
              COALESCE(dc.version, 1) AS config_version,
              COALESCE(dc.config, jsonb_build_object('automations', $2::jsonb)) AS config,
              COALESCE((
