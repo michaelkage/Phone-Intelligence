@@ -50,7 +50,12 @@ app.register(configRoutes);
 
 app.setErrorHandler((error, request, reply) => {
   request.log.error({ err: error }, "Request failed");
-  if (error.validation) {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "validation" in error &&
+    error.validation
+  ) {
     return reply.code(400).send({ error: "bad_request", message: "Request validation failed." });
   }
   return reply.code(500).send({ error: "internal_error", message: "An unexpected error occurred." });
