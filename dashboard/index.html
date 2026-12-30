@@ -11,7 +11,7 @@
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1a3155 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     button,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a7c7ff,#4778d7);display:grid;place-items:center;color:#081326;font-weight:900;font-size:20px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}.brand h1{font-size:17px;margin:0;letter-spacing:-.02em}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#77849a}.dot.ok{background:var(--green);box-shadow:0 0 12px #55d6a055}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.hero h2{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.055em;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:560px}.hero-tag{color:var(--blue);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(160deg,#141e30,#101725);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.card h3{font-size:14px;margin:0;font-weight:650}.muted{color:var(--muted)}.metric{font-size:30px;font-weight:700;letter-spacing:-.05em;margin:4px 0}.sub{font-size:12px;color:var(--muted)}.statusline{display:flex;align-items:center;gap:9px;font-size:13px}.statusline .dot{flex:none}.action{border:1px solid #38547c;background:#1b2c46;color:#d9e8ff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:650}.action:hover{background:#263e60}.field{display:flex;gap:8px;margin-top:12px}.field input{width:100%;min-width:0;background:#0b1220;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;outline:none}.field input:focus{border-color:#6c9ce8}.macro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.macro:first-of-type{border-top:0}.macro strong{display:block;font-size:13px}.macro small{color:var(--muted);font-size:11px}.tag{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--muted);white-space:nowrap}.empty{border:1px dashed #35435b;border-radius:13px;padding:18px;color:var(--muted);font-size:13px}.footer{display:flex;justify-content:space-between;gap:14px;color:#718099;font-size:11px;margin-top:22px}.notice{color:var(--amber);font-size:12px;margin-top:12px}.hidden{display:none}
     @media(max-width:760px){.shell{padding:20px 15px 40px}.hero{display:block}.hero .pill{display:inline-flex;margin-top:18px}.span-8,.span-4,.span-6{grid-column:span 12}.top{margin-bottom:28px}.footer{display:block}.footer span{display:block;margin-top:5px}}
-  </style>
+  .device{padding:12px 0;border-top:1px solid var(--line)}.device:first-child{border-top:0}.device strong{font-size:13px}.device small{display:block;color:var(--muted);font-size:11px}.module-toggle{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:12px}.module-toggle input{accent-color:#79aaff;width:18px;height:18px}.event{padding:10px 0;border-top:1px solid var(--line)}.event:first-child{border-top:0}.event strong{font-size:12px}.event small{display:block;color:var(--muted);font-size:11px}.severity{font-size:10px;text-transform:uppercase;color:var(--amber)}.severity.critical{color:var(--red)}.severity.info{color:var(--green)}\n  </style>
 </head>
 <body>
 <main class="shell">
@@ -21,7 +21,7 @@
   </header>
   <section class="hero">
     <div><div class="hero-tag">Control center / Overview</div><h2>Your phone.<br>Understood.</h2><p>A calm command center for device health, network reliability and notification intelligence. Local automations keep running even when the cloud is unavailable.</p></div>
-    <div class="pill">CONTROL PLANE <strong style="color:var(--blue)">v0.1</strong></div>
+    <div class="pill">CONTROL PLANE <strong style="color:var(--blue)">v0.2</strong></div>
   </section>
   <section class="grid">
     <article class="card span-8">
@@ -48,18 +48,16 @@
     </article>
     <article class="card span-4">
       <div class="card-head"><h3>Connected devices</h3><span class="tag">FLEET</span></div>
-      <div class="metric">0</div><div class="sub">No devices linked to this dashboard yet.</div>
-      <div class="empty" style="margin-top:17px">Device pairing will appear here once dashboard authentication and secure pairing are enabled.</div>
+      <div class="metric" id="deviceCount">—</div><div class="sub">Devices enrolled to your private tenant.</div>
+      <div id="fleetList" class="empty" style="margin-top:17px">Sign in to load your devices.</div>
     </article>
     <article class="card span-6">
-      <div class="card-head"><h3>Automation modules</h3><span class="tag">ON-DEVICE</span></div>
-      <div class="macro"><div><strong>Smart Network Manager</strong><small>Internet checks, recovery and alerts</small></div><span class="tag">BUILDING</span></div>
-      <div class="macro"><div><strong>Phone Health Monitor</strong><small>Battery, storage and device health</small></div><span class="tag">PLANNED</span></div>
-      <div class="macro"><div><strong>Notification Intelligence</strong><small>Priority signals and notification rules</small></div><span class="tag">PLANNED</span></div>
+      <div class="card-head"><h3>Automation controls</h3><span class="tag">REMOTE CONFIG</span></div>
+      <div id="automationControls" class="empty">Choose a paired device to manage its modules.</div>
     </article>
     <article class="card span-6">
       <div class="card-head"><h3>Recent activity</h3><span class="tag">LIVE FEED</span></div>
-      <div class="empty">No events yet. Once a device is paired, network changes, health alerts and automation events will appear here.</div>
+      <div id="eventFeed" class="empty">Sign in to load recent device activity.</div>
     </article>
     <article class="card span-12">
       <div class="card-head"><h3>Control plane roadmap</h3><span class="tag">FOUNDATION</span></div>
@@ -77,62 +75,81 @@
  const $ = id => document.getElementById(id);
  const saved = localStorage.getItem("pi_api_base") || "";
  let dashboardToken = "";
+ let selectedDevice = null;
+ let fleet = [];
  $("apiUrl").value = saved;
  function setDot(id, ok){$(id).className = "dot" + (ok ? " ok" : "");}
- function base(){return $("apiUrl").value.trim().replace(/\/+$/,"");}
+ function base(){return $("apiUrl").value.trim().replace(/\\/+$/,"");}
+ async function api(path, options={}) {
+   const headers = Object.assign({"Accept":"application/json"}, options.headers||{});
+   if(dashboardToken) headers.Authorization="Bearer "+dashboardToken;
+   const response=await fetch(base()+path,Object.assign({},options,{headers,cache:"no-store"}));
+   if(response.status===204)return null;
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.message||("Request failed: "+response.status));
+   return data;
+ }
  async function check(){
    const url=base();
    if(!url){$("apiMetric").textContent="—";$("dbMetric").textContent="—";$("apiDetail").textContent="Add your API address to connect."; $("topStatus").textContent="API not configured";setDot("topDot",false);return;}
    $("apiMetric").textContent="Checking";$("apiDetail").textContent="Contacting API…";
    try{
-     const response=await fetch(url+"/health",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
-     const data=await response.json();
-     const ok=response.ok && data.status==="ok";
+     const response=await fetch(url+"/health",{headers:{Accept:"application/json"},cache:"no-store"});
+     const data=await response.json(); const ok=response.ok&&data.status==="ok";
      $("apiMetric").textContent=ok?"Online":"Degraded";$("dbMetric").textContent=data.database==="connected"?"Connected":"Unavailable";
      $("apiDetail").textContent=ok?"API responded successfully.":("HTTP "+response.status+" · service needs attention");
      $("dbDetail").textContent=data.database==="connected"?"Database connection verified.":"Database check failed.";
      $("topStatus").textContent=ok?"API connected":"API degraded";setDot("apiDot",ok);setDot("dbDot",data.database==="connected");setDot("topDot",ok);
-   }catch(e){
-     $("apiMetric").textContent="Offline";$("dbMetric").textContent="Unknown";$("apiDetail").textContent="Could not reach API. Check address, deployment and CORS."; $("dbDetail").textContent="No database result available."; $("topStatus").textContent="API unreachable";setDot("apiDot",false);setDot("dbDot",false);setDot("topDot",false);
-   }
+   }catch(e){$("apiMetric").textContent="Offline";$("dbMetric").textContent="Unknown";$("apiDetail").textContent="Could not reach API. Check address, deployment and CORS.";$("dbDetail").textContent="No database result available.";$("topStatus").textContent="API unreachable";setDot("apiDot",false);setDot("dbDot",false);setDot("topDot",false);}
  }
- function authView(authed, message=""){
-   $("loginPanel").classList.toggle("hidden",authed);
-   $("sessionPanel").classList.toggle("hidden",!authed);
-   $("authMessage").textContent=message;
+ function authView(authed,message=""){$("loginPanel").classList.toggle("hidden",authed);$("sessionPanel").classList.toggle("hidden",!authed);$("authMessage").textContent=message;}
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const when=s=>s?new Date(s).toLocaleString():"Never";
+ async function loadFleet(){
+   const data=await api("/v1/dashboard/devices");fleet=data.devices||[];
+   $("deviceCount").textContent=String(fleet.length);
+   if(!fleet.length){$("fleetList").className="empty";$("fleetList").textContent="No devices paired yet. Generate a pairing code above.";return;}
+   $("fleetList").className="";
+   $("fleetList").innerHTML=fleet.map(d=>'<div class="device"><strong>'+esc(d.display_name)+'</strong><small>'+esc(d.model||"Android device")+' · '+esc(d.status)+' · Last seen: '+esc(when(d.last_seen_at))+'</small><div class="field"><button class="action" data-device="'+esc(d.id)+'">Manage modules</button><span class="tag">Config v'+esc(d.config_version)+'</span></div></div>').join("");
+   $("fleetList").querySelectorAll("[data-device]").forEach(b=>b.addEventListener("click",()=>selectDevice(b.dataset.device)));
+   if(selectedDevice&&!fleet.some(d=>d.id===selectedDevice))selectedDevice=null;
+   if(!selectedDevice&&fleet.length)selectDevice(fleet[0].id);
  }
+ function selectDevice(id){
+   selectedDevice=id;const d=fleet.find(x=>x.id===id);if(!d)return;
+   const a=(d.config&&d.config.automations)||{};
+   const labels=[["network_manager","Smart Network Manager"],["health_monitor","Phone Health Monitor"],["notification_intelligence","Notification Intelligence"]];
+   $("automationControls").className="";
+   $("automationControls").innerHTML='<div class="sub">Selected device: '+esc(d.display_name)+' · config v'+esc(d.config_version)+'</div>'+labels.map(([k,label])=>'<label class="module-toggle"><span>'+label+'</span><input type="checkbox" data-module="'+k+'" '+(a[k]===true?"checked":"")+'></label>').join("")+'<div class="field"><button class="action" id="saveConfigBtn">Save configuration</button><span class="sub" id="configMessage" aria-live="polite"></span></div><div class="notice">Changes apply when the device next syncs. Local safety logic is never overridden.</div>';
+   $("saveConfigBtn").addEventListener("click",saveConfig);
+ }
+ async function saveConfig(){
+   const d=fleet.find(x=>x.id===selectedDevice);if(!d)return;
+   const automations={};$("automationControls").querySelectorAll("[data-module]").forEach(x=>automations[x.dataset.module]=x.checked);
+   const btn=$("saveConfigBtn");btn.disabled=true;$("configMessage").textContent="Saving…";
+   try{await api("/v1/dashboard/devices/"+encodeURIComponent(d.id)+"/config",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({expected_version:Number(d.config_version),automations})});$("configMessage").textContent="Saved. New config version published.";await loadFleet();}
+   catch(e){$("configMessage").textContent=e.message;if(e.message.toLowerCase().includes("refresh"))await loadFleet();}
+   finally{btn.disabled=false;}
+ }
+ async function loadEvents(){
+   const data=await api("/v1/dashboard/events?limit=40");const events=data.events||[];
+   if(!events.length){$("eventFeed").className="empty";$("eventFeed").textContent="No events received yet. Your macros will populate this feed after device sync is enabled.";return;}
+   $("eventFeed").className="";
+   $("eventFeed").innerHTML=events.map(e=>'<div class="event"><strong>'+esc(e.event_type.replaceAll("_"," "))+'</strong> <span class="severity '+esc(e.severity)+'">'+esc(e.severity)+'</span><small>'+esc(e.display_name)+' · '+esc(e.source.replaceAll("_"," "))+' · '+esc(when(e.occurred_at))+'</small></div>').join("");
+ }
+ async function refreshControl(){try{await Promise.all([loadFleet(),loadEvents()]);}catch(e){$("fleetList").textContent=e.message;$("eventFeed").textContent=e.message;}}
  $("loginBtn").addEventListener("click",async()=>{
-   const password=$("dashboardPassword").value;
-   if(!password){$("authMessage").textContent="Enter your dashboard password.";return;}
+   const password=$("dashboardPassword").value;if(!password){$("authMessage").textContent="Enter your dashboard password.";return;}
    $("loginBtn").disabled=true;
-   try{
-     const response=await fetch(base()+"/v1/dashboard/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password}),cache:"no-store"});
-     const data=await response.json();
-     if(!response.ok)throw new Error(data.message||"Sign-in failed.");
-     dashboardToken=data.access_token;
-     $("dashboardPassword").value="";
-     authView(true);
-   }catch(e){$("authMessage").textContent=e.message;}
-   finally{$("loginBtn").disabled=false;}
+   try{const data=await api("/v1/dashboard/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});dashboardToken=data.access_token;$("dashboardPassword").value="";authView(true);await refreshControl();}
+   catch(e){$("authMessage").textContent=e.message;}finally{$("loginBtn").disabled=false;}
  });
  $("pairBtn").addEventListener("click",async()=>{
    $("pairBtn").disabled=true;
-   try{
-     const response=await fetch(base()+"/v1/dashboard/pairing-codes",{method:"POST",headers:{Authorization:"Bearer "+dashboardToken},cache:"no-store"});
-     const data=await response.json();
-     if(!response.ok)throw new Error(data.message||"Could not create pairing code.");
-     $("pairResult").classList.remove("hidden");
-     $("pairResult").innerHTML="<strong>Pairing code</strong><div style='font-size:26px;letter-spacing:.12em;font-weight:800;margin:8px 0'></div><div class='sub'>Valid for 5 minutes · one use only. Enter it in the device pairing flow.</div>";
-     $("pairResult").querySelector("div").textContent=data.pairing_code;
-   }catch(e){$("pairResult").classList.remove("hidden");$("pairResult").textContent=e.message;}
-   finally{$("pairBtn").disabled=false;}
+   try{const data=await api("/v1/dashboard/pairing-codes",{method:"POST"});$("pairResult").classList.remove("hidden");$("pairResult").innerHTML="<strong>Pairing code</strong><div style='font-size:26px;letter-spacing:.12em;font-weight:800;margin:8px 0'></div><div class='sub'>Valid for 5 minutes · one use only. Enter it on the device.</div>";$("pairResult").querySelector("div").textContent=data.pairing_code;}
+   catch(e){$("pairResult").classList.remove("hidden");$("pairResult").textContent=e.message;}finally{$("pairBtn").disabled=false;}
  });
- $("logoutBtn").addEventListener("click",async()=>{
-   try{await fetch(base()+"/v1/dashboard/session",{method:"DELETE",headers:{Authorization:"Bearer "+dashboardToken}});}catch(e){}
-   dashboardToken="";
-   $("pairResult").classList.add("hidden");
-   authView(false,"Signed out.");
- });
+ $("logoutBtn").addEventListener("click",async()=>{try{await api("/v1/dashboard/session",{method:"DELETE"});}catch(e){}dashboardToken="";selectedDevice=null;$("pairResult").classList.add("hidden");$("deviceCount").textContent="—";$("fleetList").textContent="Sign in to load your devices.";$("eventFeed").textContent="Sign in to load recent activity.";$("automationControls").textContent="Choose a paired device to manage its modules.";authView(false,"Signed out.");});
  $("saveBtn").addEventListener("click",()=>{localStorage.setItem("pi_api_base",base());check();});
  $("checkBtn").addEventListener("click",check);
  if(saved)check();
