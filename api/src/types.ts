@@ -1,13 +1,12 @@
 import type { FastifyRequest } from "fastify";
 
-export type DevicePrincipal = {
-  deviceId: string;
-  tenantId: string;
-};
+export type DevicePrincipal = { deviceId: string; tenantId: string };
+export type DashboardPrincipal = { tenantId: string };
 
 declare module "fastify" {
   interface FastifyRequest {
     device: DevicePrincipal | null;
+    dashboard: DashboardPrincipal | null;
   }
 }
 
