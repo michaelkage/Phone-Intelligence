@@ -6,6 +6,7 @@ import { healthRoutes } from "./routes/health.js";
 import { deviceRoutes } from "./routes/devices.js";
 import { eventRoutes } from "./routes/events.js";
 import { configRoutes } from "./routes/config.js";
+import { dashboardRoutes } from "./routes/dashboard.js";
 
 const app = Fastify({
   logger: { level: config.logLevel },
@@ -14,6 +15,7 @@ const app = Fastify({
 });
 
 app.decorateRequest("device", null);
+app.decorateRequest("dashboard", null);
 await app.register(rateLimit, { global: false });
 
 app.addHook("onRequest", async (_request, reply) => {
@@ -28,7 +30,7 @@ app.addHook("onSend", async (request, reply, payload) => {
     reply.header("Access-Control-Allow-Origin", origin);
     reply.header("Vary", "Origin");
     reply.header("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Enrollment-Key");
-    reply.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    reply.header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
   }
   return payload;
 });
@@ -38,7 +40,7 @@ app.options("/*", async (request, reply) => {
   if (origin && config.corsOrigins.includes(origin)) {
     reply.header("Access-Control-Allow-Origin", origin);
     reply.header("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Enrollment-Key");
-    reply.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    reply.header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
   }
   return reply.code(204).send();
 });
@@ -47,6 +49,7 @@ app.register(healthRoutes);
 app.register(deviceRoutes);
 app.register(eventRoutes);
 app.register(configRoutes);
+app.register(dashboardRoutes);
 
 app.setErrorHandler((error, request, reply) => {
   request.log.error({ err: error }, "Request failed");
