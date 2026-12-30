@@ -4,23 +4,23 @@ A device-first automation platform built around independent MacroDroid automatio
 
 ## What it does
 
-Phone Intelligence is designed to coordinate three independent capabilities:
+Phone Intelligence coordinates three independent capabilities:
 
-- **Notification Intelligence** — prioritise and surface useful notifications while keeping sensitive content on-device by default.
+- **Notification Intelligence** — prioritise useful notifications while keeping sensitive content on-device by default.
 - **Smart Network Manager** — detect connectivity failures, attempt bounded recovery, and report network health.
 - **Phone Health Monitor** — monitor battery, temperature, storage and device health signals with low overhead.
 
-Each automation must remain useful when the API or internet is unavailable. The shared backend provides sync, configuration, history and a web control room; it does not replace MacroDroid as the on-device execution engine.
+Each automation remains useful when the API or internet is unavailable. The shared backend provides sync, configuration and history; it does not replace MacroDroid as the on-device execution engine.
 
 ## Architecture
 
 - Android + MacroDroid: device-side triggers and actions.
 - Fastify + TypeScript: authenticated API on Render.
 - Neon Postgres: tenants, devices, credentials, events and remote configuration.
-- React + TypeScript + Vite: responsive web dashboard.
-- GitHub Actions: checks and deployment automation.
+- GitHub Pages: static, mobile-first control center.
+- GitHub Actions: API verification and Pages deployment.
 
-See [docs/architecture.md](docs/architecture.md) and [db/schema.sql](db/schema.sql).
+See [architecture](docs/architecture.md), [device sync contract](docs/device-sync.md), [GitHub Pages setup](docs/github-pages.md) and [database schema](db/schema.sql).
 
 ## Privacy and security
 
@@ -32,4 +32,8 @@ See [docs/architecture.md](docs/architecture.md) and [db/schema.sql](db/schema.s
 
 ## Project status
 
-Foundation phase: Neon project and initial relational schema are provisioned. API, dashboard and MacroDroid integrations are next.
+- Neon schema provisioned.
+- Fastify API foundation implemented; latest CI verification passed.
+- Shared device sync contract documented.
+- GitHub Pages control-center v0.1 committed; deployment requires Pages to be enabled for GitHub Actions.
+- MacroDroid modules are being built independently, starting with Smart Network Manager.
