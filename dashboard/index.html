@@ -152,7 +152,8 @@
  $("logoutBtn").addEventListener("click",async()=>{try{await api("/v1/dashboard/session",{method:"DELETE"});}catch(e){}dashboardToken="";selectedDevice=null;$("pairResult").classList.add("hidden");$("deviceCount").textContent="—";$("fleetList").textContent="Sign in to load your devices.";$("eventFeed").textContent="Sign in to load recent activity.";$("automationControls").textContent="Choose a paired device to manage its modules.";authView(false,"Signed out.");});
  $("saveBtn").addEventListener("click",()=>{localStorage.setItem("pi_api_base",base());check();});
  $("checkBtn").addEventListener("click",check);
- if(saved)check();\n setInterval(()=>{if(dashboardToken)refreshControl();},30000);
+ if(saved)check();
+ setInterval(()=>{if(dashboardToken)refreshControl();},30000);
 })();
 </script>
 </body>
