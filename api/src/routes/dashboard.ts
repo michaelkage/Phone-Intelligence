@@ -22,12 +22,16 @@ export async function dashboardRoutes(app: FastifyInstance): Promise<void> {
     let tenantId: string;
     try {
       await client.query("BEGIN");
-      const created = await client.query<{ id: string }>(
-        "INSERT INTO tenants (name) VALUES ('Personal devices') RETURNING id"
-      );
       await client.query(
-        "INSERT INTO dashboard_owner (singleton, tenant_id) VALUES (true, $1) ON CONFLICT (singleton) DO NOTHING",
-        [created.rows[0]!.id]
+        `WITH created AS (
+           INSERT INTO tenants (name)
+           SELECT 'Personal devices'
+           WHERE NOT EXISTS (SELECT 1 FROM dashboard_owner WHERE singleton = true)
+           RETURNING id
+         )
+         INSERT INTO dashboard_owner (singleton, tenant_id)
+         SELECT true, id FROM created
+         ON CONFLICT (singleton) DO NOTHING`
       );
       const owner = await client.query<{ tenant_id: string }>(
         "SELECT tenant_id FROM dashboard_owner WHERE singleton = true"
