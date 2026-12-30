@@ -93,7 +93,7 @@ Do not add artificial keep-alive traffic to defeat platform sleep. The API and d
 
 1. Foundation and schema (started).
 2. Device enrollment and authenticated event ingestion.
-3. Shared device sync client and offline outbox contract.
+3. Shared device sync contract and offline outbox implementation.
 4. Smart Network Manager macro.
 5. Phone Health Monitor macro.
 6. Notification Intelligence macro.
