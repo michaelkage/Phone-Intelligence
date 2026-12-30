@@ -40,7 +40,7 @@ app.options("/*", async (request, reply) => {
   if (origin && config.corsOrigins.includes(origin)) {
     reply.header("Access-Control-Allow-Origin", origin);
     reply.header("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Enrollment-Key");
-    reply.header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+    reply.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   }
   return reply.code(204).send();
 });
