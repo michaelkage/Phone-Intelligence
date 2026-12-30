@@ -54,3 +54,26 @@ Fetch `GET /v1/device/config` with the device bearer token. Apply only strictly 
 ## Privacy and macro independence
 
 Raw notification text, OTPs, contact names, message previews, phone numbers, Wi-Fi passwords and precise location stay on-device by default. Upload only bounded operational metadata. Every macro must continue its local function when the API or another macro is unavailable; the server is for configuration/history, never immediate safety decisions.
+
+## Dashboard control-plane API
+
+All dashboard endpoints below require the short-lived dashboard bearer session. The API derives tenant scope from that session; a browser never submits a tenant ID as authority.
+
+- `GET /v1/dashboard/devices` returns the signed-in tenant's device list, last-seen timestamps, current configuration version and latest activity timestamp by module source.
+- `GET /v1/dashboard/events?limit=50` returns the tenant's newest events (limit 1–100).
+- `PUT /v1/dashboard/devices/:deviceId/config` accepts `expected_version` and the complete `automations` boolean map. It rejects unknown keys and returns HTTP 409 when the version is stale. A successful write increments the integer version.
+- `GET /v1/device/config` returns the device's current config and version. A client applies only a strictly newer version after validating every supported key and value locally.
+
+Initial remote config shape:
+
+```json
+{
+  "automations": {
+    "notification_intelligence": false,
+    "network_manager": true,
+    "health_monitor": true
+  }
+}
+```
+
+Remote toggles are desired-state settings, not executable instructions. They cannot carry shell commands, scripts, arbitrary MacroDroid actions, notification text or secrets. A device should poll on a restrained schedule and after connectivity recovery, cache the last known-good version locally, and continue local operation if polling fails.
