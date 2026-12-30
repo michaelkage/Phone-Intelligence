@@ -8,6 +8,7 @@ type EventsBody = { events: EventInput[] };
 export async function eventRoutes(app: FastifyInstance): Promise<void> {
   app.post<{ Body: EventsBody }>("/v1/events/batch", {
     preHandler: authenticateDevice,
+    config: { rateLimit: { max: 60, timeWindow: "1 minute" } },
     schema: {
       body: {
         type: "object",
